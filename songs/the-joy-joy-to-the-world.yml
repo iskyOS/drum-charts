@@ -1,0 +1,55 @@
+title: The Joy / Joy to the World
+artist: The Belonging Co
+key: C
+bpm: 132
+time: 4/4
+length: "4:40"
+status: draft
+note: Section order is set. Levels are placeholders until the drum notes come in.
+
+sections:
+  - name: Intro
+    part: Act 1 · Opener
+    x: 2
+    level: 2
+  - name: V1
+    level: 1
+  - name: Turn
+    level: 2
+  - name: V2
+    level: 2
+  - name: Chorus
+    level: 4
+  - name: Post
+    level: 4
+  - name: Turn
+    x: 2
+    level: 3
+  - name: Bridge 1
+    part: Act 2 · Bridges
+    level: 2
+  - name: Bridge 2
+    level: 3
+  - name: Bridge 1
+    level: 3
+  - name: Bridge 2
+    level: 4
+  - name: V3
+    part: Act 3 · Finale
+    level: 1
+  - name: Turn
+    x: 4
+    level: 1>4
+  - name: Chorus
+    level: 5
+  - name: Post
+    level: 5
+  - name: Tag
+    level: 4
+  - name: Post
+    level: 5
+  - name: Outro
+    x: 2
+    level: 3
+  - name: End
+    level: 3

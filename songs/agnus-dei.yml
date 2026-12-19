@@ -1,0 +1,22 @@
+title: Agnus Dei
+artist: Michael W. Smith
+key: G
+length: "2:30"
+status: draft
+note: "Down tag: four times through the chorus, growing each time. Last chorus is voices only."
+
+sections:
+  - name: Chorus 1
+    level: 1
+    cue: Light, start growing
+  - name: Chorus 2
+    level: 2
+    cue: Build, bigger than pass 1
+  - name: Chorus 3
+    level: 3
+    cue: Build, biggest pass
+  - name: Chorus 4
+    level: 0
+    cue: Drums out – voices only
+    detail: Last time through is voices only.
+    hot: true

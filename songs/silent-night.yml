@@ -1,0 +1,22 @@
+title: Silent Night
+artist: Traditional
+key: D
+length: "3:30"
+status: draft
+note: Three times through, keys and voices only. Rumble and swell at the end, ready to go into a jam.
+
+sections:
+  - name: V1
+    level: 0
+    cue: Drums out – keys and voices
+  - name: V2
+    level: 0
+    cue: Drums out – keys and voices
+  - name: V1
+    level: 0
+    cue: Drums out – keys and voices
+  - name: Ending
+    level: 1>3
+    cue: Rumble and swell into the jam
+    detail: At the end of the song, rumble and swell, ready to go into a jam.
+    hot: true

@@ -1,0 +1,44 @@
+title: O Holy Night
+artist: Red Rocks Worship
+key: G
+bpm: 80
+time: 6/8
+length: "5:28"
+status: draft
+note: Section order is set. Levels are placeholders until the drum notes come in.
+
+sections:
+  - name: Intro
+    part: Act 1 · Verses
+    level: 0
+  - name: V1
+    level: 0
+  - name: Pre-Chorus 1
+    level: 1
+  - name: Chorus 1
+    level: 2
+  - name: Vamp
+    level: 1
+  - name: V2
+    level: 1
+  - name: Pre-Chorus 2
+    level: 2
+  - name: Chorus 2
+    level: 3
+  - name: Tag 1
+    level: 3
+  - name: Vamp
+    part: Act 2 · Finale
+    x: 2
+    level: 2
+  - name: Refrain 1
+    level: 3
+  - name: Refrain 2
+    level: 4
+  - name: Chorus 1
+    level: 4
+  - name: Tag 2
+    x: 2
+    level: 3
+  - name: End
+    level: 1
