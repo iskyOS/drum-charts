@@ -5,7 +5,7 @@ bpm: 80
 time: 6/8
 length: "5:28"
 status: draft
-note: Section order is set. Levels are placeholders until the drum notes come in.
+note: "Keep it simple: follow the overall dynamics, easy on the hats. Levels are a first guess."
 
 sections:
   - name: Intro

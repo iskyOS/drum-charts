@@ -4,5 +4,6 @@ songs:
   - the-joy-joy-to-the-world
   - o-holy-night
   - agnus-dei
-  - king-of-kings
+  - song: king-of-kings
+    note: Kids read scripture after Agnus Dei. Go into King of Kings when they're done.
   - silent-night
