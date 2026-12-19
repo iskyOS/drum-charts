@@ -53,6 +53,28 @@
   // ---------- state ----------
   let route = null, list = [], i = 0, now = -1, rehearse = false, metro = null;
 
+  // Collapsed blocks: a block whose first section has `collapse` shows as one row on stage until
+  // its header is tapped. Opened blocks close again when you change songs. Notes mode shows everything.
+  let opened = new Set(), openedFor = null;
+  function folds(s) {
+    if (openedFor !== s) { opened = new Set(); openedFor = s; }
+    const f = {};
+    if (rehearse) return f;
+    s.s.forEach((r, k) => {
+      if (!r.f || opened.has(k)) return;
+      let end = k;
+      while (end + 1 < s.s.length && !s.s[end + 1].p) end++;
+      f[k] = end;
+    });
+    return f;
+  }
+  // the block [start, end] that section k sits in, if that block is collapsed right now
+  function foldAt(k) {
+    const f = folds(list[i]);
+    for (const a in f) if (k >= +a && k <= f[a]) return [+a, f[a]];
+    return null;
+  }
+
   function open(r, idx = 0) {
     route = r;
     const items = r.kind === "set" ? r.set.items : r.items;
@@ -122,22 +144,49 @@
       s.time && `<span>${esc(s.time)}</span>`,
       s.status === "draft" && `<span class="tag draft">DRAFT</span>`,
     ].filter(Boolean).join("");
-    // a section with `part` starts a new labelled block (e.g. "Act 2 · Big build"); row striping restarts per block
-    let stripe = 0;
+    // a section with `part` starts a new labelled block (e.g. "Act 2 · Big build"); row striping restarts per block.
+    // A block marked `collapse` (f) shows as one row on stage, so the sections that matter get more room.
+    let stripe = 0, items = 0;
     const hasQ = s.s.some((r) => r.q);
-    const rows = s.s.map((r, k) => {
-      if (r.p) stripe = 0;
+    const folded = folds(s);
+    const out = [];
+    for (let k = 0; k < s.s.length; k++) {
+      const r = s.s[k];
+      if (r.p) {
+        stripe = 0;
+        const tog = r.f && !rehearse ? `<b class="tog" aria-hidden="true">${folded[k] != null ? "+" : "−"}</b>` : "";
+        out.push(`<li class="part${now >= 0 && k <= now ? " reached" : ""}${tog ? " foldable" : ""}"${tog ? ` data-fold="${k}" role="button" aria-expanded="${folded[k] == null}"` : ""}><span>${esc(r.p)}</span>${tog}</li>`);
+        items++;
+      }
+      const end = folded[k];
+      if (end != null) {
+        // one row for the whole block: first – last name, and the last cue (what leads into the next block)
+        const run = s.s.slice(k, end + 1), last = run[run.length - 1];
+        const top = run.reduce((m, x) => Math.max(m, x.l, x.l2 ?? 0), 0);
+        const lo = run.reduce((m, x) => Math.min(m, x.l), 5);
+        const cls = [`row fold`, `l${top}`, stripe++ % 2 && "alt", run.some((x) => x.hot) && "hot", now > end && "past", now >= k && now <= end && "now"];
+        out.push(`<li class="${cls.filter(Boolean).join(" ")}" data-k="${k}" data-end="${end}">
+          ${lvlBar(top === 0 ? { l: 0 } : { l: lo, ...(top !== lo ? { l2: top } : {}) })}
+          <div class="nm">${esc(r.n)}${end > k ? `<span class="thru">– ${esc(last.n)}</span>` : ""}</div>
+          <div class="cue">${cueHtml(last.c || "")}</div>
+          ${hasQ ? `<div class="qc"></div>` : ""}
+        </li>`);
+        items++;
+        k = end;
+        continue;
+      }
       const cls = [`row`, `l${Math.max(r.l, r.l2 ?? 0)}`, stripe++ % 2 && "alt", r.hot && "hot", now >= 0 && k < now && "past", k === now && "now"];
-      const part = r.p ? `<li class="part${now >= 0 && k <= now ? " reached" : ""}"><span>${esc(r.p)}</span></li>` : "";
-      return `${part}<li class="${cls.filter(Boolean).join(" ")}" data-k="${k}">
+      out.push(`<li class="${cls.filter(Boolean).join(" ")}" data-k="${k}">
         ${lvlBar(r)}
         <div class="nm">${esc(r.n)}${r.x ? `<span class="x">×${r.x}</span>` : ""}</div>
         <div class="cue">${cueHtml(r.c || "")}</div>
         ${hasQ ? `<div class="qc">${r.q ? CYMBAL : ""}</div>` : ""}
         ${r.d ? `<div class="d">${esc(r.d)}</div>` : ""}
-      </li>`;
-    }).join("");
-    stage.style.setProperty("--half", Math.ceil((s.s.length + s.s.filter((r) => r.p).length) / 2));
+      </li>`);
+      items++;
+    }
+    const rows = out.join("");
+    stage.style.setProperty("--half", Math.ceil(items / 2));
     stage.innerHTML = `
       <div class="head">
         <div class="t"><h1>${esc(s.title)}</h1>${sub ? `<div class="sub notes-only">${sub}</div>` : ""}</div>
@@ -277,11 +326,19 @@
     rehearse = !rehearse;
     document.body.classList.toggle("rehearse", rehearse);
     $("mode-btn").setAttribute("aria-pressed", rehearse);
+    renderStage();
     $("stage").scrollTop = 0;
     fit();
   };
   $("stage").addEventListener("click", (e) => {
     if (e.target.closest("#bpm")) return toggleMetro();
+    const part = e.target.closest(".part[data-fold]");
+    if (part) {
+      const k = +part.dataset.fold;
+      opened.has(k) ? opened.delete(k) : opened.add(k);
+      renderStage();
+      return fit();
+    }
     const row = e.target.closest(".row");
     if (row) mark(+row.dataset.k === now ? -1 : +row.dataset.k);
   });
@@ -323,8 +380,17 @@
     const k = e.key;
     if (k === "ArrowRight" || k === "PageDown" || k === " ") { e.preventDefault(); go(1); }
     else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); go(-1); }
-    else if (k === "ArrowDown") { e.preventDefault(); mark(now + 1 < (list[i]?.s.length || 0) ? now + 1 : now); }
-    else if (k === "ArrowUp") { e.preventDefault(); mark(now - 1); }
+    else if (k === "ArrowDown") {
+      e.preventDefault();
+      // a collapsed block counts as one step
+      const n = now >= 0 && foldAt(now) ? foldAt(now)[1] + 1 : now + 1;
+      mark(n < (list[i]?.s.length || 0) ? n : now);
+    }
+    else if (k === "ArrowUp") {
+      e.preventDefault();
+      const f = now > 0 && foldAt(now - 1);
+      mark(f ? f[0] : now - 1);
+    }
   });
 
   addEventListener("resize", fit);

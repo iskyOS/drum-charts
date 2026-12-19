@@ -36,6 +36,7 @@ sections:
     detail: Big build into the chorus.   # longer note, shown only in Notes mode
     hot: true           # highlight: a hit, a drop, an ending – something not to miss
     part: Act 2 · Big build   # optional – starts a labelled block here, to break up long songs
+    collapse: true      # optional, next to part – shows the whole block as one row on stage
     crashes: true       # played with quarter crashes – shows a cymbal icon at the end of the row
 
 variants:               # optional alternate arrangements of the same song (rarely needed)
@@ -70,6 +71,9 @@ song goes in the song file.
 - Any set is a link: `#set=2026-10-18`, or any songs in any order: `#songs=holy-forever,praise`.
 - The whole song map always fits on one screen – text scales to fit, no scrolling.
 - Swipe, tap the big Next button, or tap a song number at the top to change songs.
+- A block marked `collapse` (like a long drums-out opening) shows as one row – first to last section,
+  with the last section's cue – so the rest of the song gets bigger text. Tap its header (＋) to open
+  it; it closes again when you change songs. Notes mode always shows every section.
 - Tap a section to mark where you are; earlier sections fade so the next one stands out.
 - The stage view shows just the song title, this week's note and the map. **Notes** adds key, BPM,
   leader, artist, length, arrangement notes and the longer section details (that view scrolls);
