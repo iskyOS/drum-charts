@@ -9,6 +9,7 @@ note: "Keep it simple: follow the overall dynamics, easy on the hats."
 sections:
   - name: Intro
     part: Act 1 · Drums out
+    collapse: true
     level: 0
     cue: Drums out
   - name: V1

@@ -19,7 +19,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 SONG_KEYS = {"title", "artist", "key", "bpm", "time", "length", "status", "note", "sections", "variants"}
 VARIANT_KEYS = {"title", "key", "bpm", "time", "length", "status", "note", "sections"}
-SECTION_KEYS = {"name", "x", "level", "cue", "detail", "hot", "part", "crashes"}
+SECTION_KEYS = {"name", "x", "level", "cue", "detail", "hot", "part", "crashes", "collapse"}
 SET_KEYS = {"date", "title", "note", "songs"}
 ENTRY_KEYS = {"song", "variant", "leader", "key", "note"}
 CUE_MAX = 30  # characters that reliably fit on one line of the cue column on an iPhone
@@ -86,6 +86,10 @@ def section(where, s):
         out["q"] = 1
     if s.get("part"):
         out["p"] = str(s["part"]).strip()
+    if s.get("collapse"):
+        if not s.get("part"):
+            err(where, "collapse goes on the first section of a block, next to its part")
+        out["f"] = 1
     if len(out.get("c", "")) > CUE_MAX:
         warnings.append(f"{where}: cue is {len(out['c'])} characters – may not fit on one line on the phone (docs/chart-style.md)")
     return out

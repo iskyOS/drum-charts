@@ -56,6 +56,10 @@ Structure:
 - Long or confusing songs: split the map into a few labelled blocks by adding `part:` to the first
   section of each block (`Act 1 · Opener`, `Act 2 · Big build`, `Act 3 · Finale`). Two to four
   blocks; skip it for songs that are easy to follow.
+- Long stretches with no playing (several drums-out sections in a row): make them their own block
+  and add `collapse: true` next to its `part:`. On stage the block shows as one row (`Intro – Vamp`)
+  with the last section's cue, so give that last section the cue that leads into the next block
+  (`Out – swell into V2`). Everything else in the block stays in Notes mode.
 
 ## Kick patterns (count notation)
 
