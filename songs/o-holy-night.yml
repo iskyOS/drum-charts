@@ -53,7 +53,7 @@ sections:
     detail: Single stroke roll on the snare, growing through the vamp.
   - name: Chorus 1
     level: 5
-    cue: Big – ride, snare, kick pattern
+    cue: Big, ride, snare, kick pattern
     detail: Big. Ride and snare with the kick pattern.
     hot: true
   - name: Tag 2
