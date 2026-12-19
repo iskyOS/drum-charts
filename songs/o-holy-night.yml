@@ -4,41 +4,68 @@ key: G
 bpm: 80
 time: 6/8
 length: "5:28"
-status: draft
-note: "Keep it simple: follow the overall dynamics, easy on the hats. Levels are a first guess."
+note: "Keep it simple: follow the overall dynamics, easy on the hats."
 
 sections:
   - name: Intro
-    part: Act 1 · Verses
+    part: Act 1 · Drums out
     level: 0
+    cue: Drums out
   - name: V1
     level: 0
+    cue: Drums out
   - name: Pre-Chorus 1
-    level: 1
+    level: 0
+    cue: Out – swell into chorus
+    detail: Drums out, cymbal swell into the chorus.
   - name: Chorus 1
-    level: 2
+    level: 0
+    cue: Drums out
   - name: Vamp
-    level: 1
+    level: 0
+    cue: Out – swell into V2
+    detail: Drums out, cymbal swell into the verse.
   - name: V2
-    level: 1
+    part: Act 2 · Drums in
+    level: 2
+    cue: Single stroke roll, accents
+    detail: Drums in with a single stroke roll and an accent pattern.
+    hot: true
   - name: Pre-Chorus 2
     level: 2
+    cue: Keep the roll going
+    detail: Continue the single stroke roll and accents.
   - name: Chorus 2
     level: 3
+    cue: Bigger – floor tom, snare on 3
+    detail: Bigger. Kick on 1 and 4. Move the roll pattern to the floor tom, accent on 3 on the snare.
   - name: Tag 1
     level: 3
-  - name: Vamp
-    part: Act 2 · Finale
-    x: 2
+    cue: Keep the Chorus 2 groove
+    detail: Continue the Chorus 2 groove.
+  - name: Vamp 1
+    part: Act 3 · Big finish
     level: 2
-  - name: Refrain 1
-    level: 3
-  - name: Refrain 2
-    level: 4
+    cue: Quarters on ride
+  - name: Vamp 2
+    level: 2>4
+    cue: Snare single strokes, build
+    detail: Single stroke roll on the snare, growing through the vamp.
   - name: Chorus 1
-    level: 4
+    level: 5
+    cue: Big – ride, snare, kick pattern
+    detail: Big. Ride and snare with the kick pattern.
+    hot: true
   - name: Tag 2
     x: 2
-    level: 3
+    level: 4
+    cue: Ride and toms, kick 1 · 4
+    detail: Kick on 1 and 4, with ride and toms.
+  - name: Breakdown
+    level: 3>5
+    cue: Two bars of quarters, build
+    detail: Two bars of straight quarter notes, building.
+    hot: true
   - name: End
-    level: 1
+    level: 0
+    cue: Drums out
