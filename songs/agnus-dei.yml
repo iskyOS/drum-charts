@@ -1,0 +1,15 @@
+title: Agnus Dei
+artist: Michael W. Smith
+key: G
+length: "2:30"
+note: "Down tag: four times through the chorus, last one voices only. Drums sit out, cymbal swells at most."
+
+sections:
+  - name: Chorus
+    x: 3
+    level: 0
+    cue: Drums out, cymbal swells at most
+    detail: All down tags, so nothing needed from drums. Cymbal swells at most.
+  - name: Chorus 4
+    level: 0
+    cue: Drums out – voices only
