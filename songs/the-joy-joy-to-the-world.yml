@@ -51,8 +51,9 @@ sections:
     cue: Slow tom triplets, build
     detail: Build slow triplets on the toms. Build right before the turn.
   - name: Turn 1
-    level: 0
-    cue: Drums out
+    level: 1
+    cue: Closed hats quarters
+    detail: Pull back to quarters on the closed hats to keep time.
     hot: true
   - name: Turn 2
     level: 2
