@@ -4,7 +4,7 @@ key: D
 bpm: 68
 time: 4/4
 length: "4:30"
-note: "Play the full song as written. Tag big, end big."
+note: "Two big choruses at the end, no tag, then rumble out."
 
 sections:
   - name: Intro
@@ -58,16 +58,12 @@ sections:
     cue: Kick 8ths, snare 16ths build
     detail: Kick 8ths, snare 16ths building into the chorus.
   - name: Chorus
+    x: 2
     level: 5
     cue: Ride, anthem kick
-    detail: "Open beat on the ride. Anthem kick: kick 1 · 1a · 3a · 4."
-  - name: Low Chorus
-    level: 5
-    cue: Stay big – don't drop
-    detail: Stay big through the low chorus.
-    hot: true
-  - name: Tag · End
-    level: 5
-    cue: Big, then ring out
-    detail: Tag big, end big, and let it ring out.
+    detail: "Open beat on the ride. Anthem kick: kick 1 · 1a · 3a · 4. Both choruses big, no low chorus."
+  - name: End
+    level: 5>0
+    cue: Rumble out
+    detail: No end tag. Rumble out after the second big chorus.
     hot: true
